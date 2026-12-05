@@ -111,7 +111,7 @@ func (s *Store) exportWorks(w http.ResponseWriter, r *http.Request) error {
 	}
 	if format == "csv" {
 		w.Header().Set("Content-Type", "text/csv; charset=utf-8")
-		w.Header().Set("Content-Disposition", `attachment; filename="fabricworld-works.csv"`)
+		w.Header().Set("Content-Disposition", `attachment; filename="fabric-works.csv"`)
 		w.Write([]byte{239, 187, 191})
 		cw := csv.NewWriter(w)
 		cw.Write([]string{"成品名称", "类别", "完成日期", "纸样", "尺码", "为谁制作", "标签", "所用布料", "制作心得"})
@@ -139,7 +139,7 @@ func (s *Store) exportWorks(w http.ResponseWriter, r *http.Request) error {
 		}
 	}
 	w.Header().Set("Content-Type", "application/zip")
-	w.Header().Set("Content-Disposition", `attachment; filename="fabricworld-works.zip"`)
+	w.Header().Set("Content-Disposition", `attachment; filename="fabric-works.zip"`)
 	zw := zip.NewWriter(w)
 	entry, e := zw.Create("works.json")
 	if e != nil {

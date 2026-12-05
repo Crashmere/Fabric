@@ -1,4 +1,4 @@
-module github.com/Crashmere/FabricWorld
+module github.com/Crashmere/Fabric
 
 go 1.26.0
 

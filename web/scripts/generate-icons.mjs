@@ -5,8 +5,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const publicDir = fileURLToPath(new URL("../public/", import.meta.url));
-const temporary = mkdtempSync(path.join(tmpdir(), "fabricworld-icons-"));
-const source = path.join(publicDir, "fabricworld.svg");
+const temporary = mkdtempSync(path.join(tmpdir(), "fabric-icons-"));
+const source = path.join(publicDir, "fabric.svg");
 try {
   const sizes = [16, 32, 48];
   const images = sizes.map((size) => {

@@ -1,21 +1,21 @@
 [Unit]
-Description=FabricWorld business data cleanup on NAS
+Description=Fabric business data cleanup on NAS
 ConditionPathExists=/etc/server-maintenance-host
 After=systemd-tmpfiles-setup.service
 
 [Service]
 Type=oneshot
-User=fabricworld
-Group=fabricworld
+User=fabric
+Group=fabric
 ExecCondition=/usr/bin/grep -qx nas /etc/server-maintenance-host
 # The NAS foundation creates root-owned locks that runtime users open read-only.
-ExecStart=/usr/bin/flock --shared /run/lock/server-maintenance.lock /usr/bin/flock --exclusive /run/lock/fabricworld-deploy.lock /opt/fabricworld/bin/fabricworld cleanup --data /opt/fabricworld/data
+ExecStart=/usr/bin/flock --shared /run/lock/server-maintenance.lock /usr/bin/flock --exclusive /run/lock/fabric-deploy.lock /opt/fabric/bin/fabric cleanup --data /opt/fabric/data
 UMask=0077
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectHome=true
 ProtectSystem=strict
-ReadWritePaths=/opt/fabricworld/data
+ReadWritePaths=/opt/fabric/data
 MemoryMax=256M
 CPUQuota=50%
 Nice=10

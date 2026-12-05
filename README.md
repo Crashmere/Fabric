@@ -1,4 +1,4 @@
-# FabricWorld
+# Fabric
 
 手机优先的共享布料库与缝纫成品集：记录布料、管理余料，保存作品照片、纸样和制作心得，也适配电脑。
 
@@ -8,7 +8,7 @@
 - 修改历史、30 天回收站、CSV 与带照片 ZIP 导出。
 - Vue 3 + TypeScript + Go + SQLite + libvips；独立 systemd 服务与 Nginx 子路径。
 
-源码：[Crashmere/FabricWorld](https://github.com/Crashmere/FabricWorld)（public）。
+源码：[Crashmere/Fabric](https://github.com/Crashmere/Fabric)（public）。
 
 [文档入口](docs/README.md) · [运行与恢复](docs/OPERATIONS.md) · [验收与限制](docs/VERIFICATION.md)
 

@@ -3,7 +3,7 @@ import { ref, nextTick, watch, onMounted, onUnmounted } from "vue";
 import { useRoute } from "vue-router";
 import { notice } from "./api";
 import Icon from "./components/Icon.vue";
-const brandIcon = import.meta.env.BASE_URL + "fabricworld.svg?v=swatches";
+const brandIcon = import.meta.env.BASE_URL + "fabric.svg?v=swatches";
 const offline = ref(!navigator.onLine);
 const update = () => (offline.value = !navigator.onLine);
 const route = useRoute();
@@ -35,7 +35,7 @@ watch(() => route.fullPath, () => closeMenu());
 watch(() => route.path, path => {
   const title = path === '/works' ? '我的成品' : path === '/works/new' ? '记录成品'
     : path === '/works/trash' ? '成品回收站' : path.startsWith('/works/') ? (path.endsWith('/edit') ? '编辑成品' : '成品详情') : '我的布料';
-  document.title = title + ' · FabricWorld';
+  document.title = title + ' · Fabric';
 }, { immediate: true });
 onMounted(() => {
   window.addEventListener("online", update);
@@ -52,7 +52,7 @@ onUnmounted(() => {
 </script>
 <template>
   <header class="site-header">
-    <RouterLink class="brand" to="/" aria-label="FabricWorld">
+    <RouterLink class="brand" to="/" aria-label="Fabric">
       <img class="brand-mark" :src="brandIcon" width="40" height="40" alt="" />
       <span>Fabric<span class="brand-light">World</span></span>
     </RouterLink>

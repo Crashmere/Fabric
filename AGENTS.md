@@ -1,4 +1,4 @@
-# FabricWorld Maintenance Entry Point
+# Fabric Maintenance Entry Point
 
 This project is for personal use: validate each change locally before release; there is no full-regression gate, and permanent tests are neither added nor retained by default. For UI changes, check the computer and phone scenarios that are actually used. Validate data migrations, bulk writes/deletes, and backup recovery with an isolated copy first.
 
@@ -15,7 +15,7 @@ Agent instructions, maintenance documentation, technical plans, handoffs, and si
 - Writes must support idempotency and version-conflict handling. Tests use isolated synthetic data; production acceptance is read-only by default.
 - Explicitly record when the real phone camera has not been verified.
 - Use `server-operations` and read `ssh nas 'cat /opt/AGENTS.md'` before application work; read that entry point on `vps` or temporary `ali` before gateway work. This project owns only its location, units, data, and deployment identity; current-state records activation.
-- Update affected `docs` and `deploy` sources. After pushing managed documentation, use `SYNC_HOST=nas` with agent-config's `skills/server-operations/scripts/sync-docs.sh FabricWorld`; synchronize shared gateway context separately.
+- Update affected `docs` and `deploy` sources. After pushing managed documentation, use `SYNC_HOST=nas` with agent-config's `skills/server-operations/scripts/sync-docs.sh Fabric`; synchronize shared gateway context separately.
 - Follow only the authorization table in `server-operations`'s `SKILL.md` to decide which tasks to finish and report afterward and which require confirmation first. Documentation maintenance and synchronization do not require advance confirmation.
 - The GitHub repository is public. Production addresses, photos, databases, backups, and credentials must not enter Git.
 
@@ -23,7 +23,7 @@ Agent instructions, maintenance documentation, technical plans, handoffs, and si
 
 - When changing the site icon or authentication, also verify the iPhone `apple-touch-icon`, post-build paths, and anonymous GET/HEAD behavior. Only explicit brand-icon and public-manifest exceptions are allowed; pages, APIs, and user media still require authentication. See `server-operations`'s `common-issues` for shared troubleshooting and acceptance criteria; `current-state` is authoritative for what is actually enabled.
 - This project's `deploy/portal.json` is the maintenance source for ServerPortal's resource declaration. It records directory purposes, databases, runtime user, port, units, access paths, and APIs. When adding, moving, or deleting a data root, endpoint, or runtime artifact, update the declaration, the corresponding documentation, and the shared application inventory together.
-- The declaration is deployed to `/opt/fabricworld/config/portal.json` and managed by root. Local-machine releases use the shared `server-operations` validator: preflight before release, then synchronize over restricted SSH and verify the portal's loaded hash afterward. `registry.d/fabricworld.json` registers the link automatically; declaration updates do not require a portal restart.
+- The declaration is deployed to `/opt/fabric/config/portal.json` and managed by root. Local-machine releases use the shared `server-operations` validator: preflight before release, then synchronize over restricted SSH and verify the portal's loaded hash afterward. `registry.d/fabric.json` registers the link automatically; declaration updates do not require a portal restart.
 - Shared Nginx and the portal provide centralized authentication; do not maintain another device allowlist in this project. Preserve the shared conventions for local calls and release health checks. Device authentication is enabled in production; after a change, update `server-operations`'s `current-state`.
 - NAS full backup and recovery are agent-only server-operations responsibilities. Native commands remain compatible with historical archives and isolated checks. Validate changed backup formats or media lifecycles on an isolated copy; real data, credentials, and backups must not enter Git.
 

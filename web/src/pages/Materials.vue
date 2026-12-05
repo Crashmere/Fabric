@@ -11,7 +11,7 @@ const loading = ref(true), busy = ref(false), error = ref(""), actionError = ref
 const loaded = ref(false);
 const newMaterial = ref("");
 const pending = ref<Pending | null>(null), uncertain = ref(false);
-const storageKey = "fabricworld:material-removal";
+const storageKey = "fabric:material-removal";
 const searchName = computed(() => search.value.trim());
 const newName = computed(() => newMaterial.value.trim());
 const exists = computed(() => items.value.some(item => item.name === newName.value));

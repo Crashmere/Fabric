@@ -42,7 +42,7 @@ func Open(dir string, init bool) (*Store, error) {
 	if e != nil {
 		return nil, e
 	}
-	dbPath := filepath.Join(dir, "fabricworld.db")
+	dbPath := filepath.Join(dir, "fabric.db")
 	if init {
 		if e = os.MkdirAll(dir, 0700); e != nil {
 			return nil, e

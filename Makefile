@@ -2,9 +2,9 @@
 web:
 	cd web && npm run build
 build: web
-	go build -trimpath -o bin/fabricworld ./cmd/fabricworld
+	go build -trimpath -o bin/fabric ./cmd/fabric
 linux: web
-	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o bin/fabricworld-linux-amd64 ./cmd/fabricworld
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o bin/fabric-linux-amd64 ./cmd/fabric
 
 .PHONY: release deploy portal rollback releases
 release:

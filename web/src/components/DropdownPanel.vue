@@ -61,7 +61,7 @@ function cleanup() {
   document.removeEventListener("pointerdown", outside, true);
   document.removeEventListener("focusin", outside, true);
   document.removeEventListener("keydown", keys, true);
-  document.removeEventListener("fabricworld:picker", other);
+  document.removeEventListener("fabric:picker", other);
   window.removeEventListener("scroll", schedule, true);
   window.removeEventListener("resize", schedule);
   window.visualViewport?.removeEventListener("resize", schedule);
@@ -78,8 +78,8 @@ watch(() => props.open, async open => {
   // A styled top-layer element stays inside the modal's DOM/focus boundary,
   // while escaping scrolling containers. The browser draws no form menu.
   panel.value.showPopover?.(); position();
-  document.dispatchEvent(new CustomEvent("fabricworld:picker", { detail: panel.value }));
-  document.addEventListener("fabricworld:picker", other);
+  document.dispatchEvent(new CustomEvent("fabric:picker", { detail: panel.value }));
+  document.addEventListener("fabric:picker", other);
   document.addEventListener("pointerdown", outside, true);
   document.addEventListener("focusin", outside, true);
   document.addEventListener("keydown", keys, true);

@@ -13,6 +13,22 @@ import "./style.css";
 import "./works.css";
 import "./controls.css";
 import "./keyboard";
+
+// Keep pending operations and drafts in tabs carried over from the old route.
+try {
+  for (const key of Object.keys(sessionStorage)) {
+    if (!key.startsWith("fabricworld:")) continue;
+    const renamed = "fabric:" + key.slice("fabricworld:".length);
+    const value = sessionStorage.getItem(key);
+    if (value !== null && sessionStorage.getItem(renamed) === null) {
+      sessionStorage.setItem(renamed, value);
+    }
+    sessionStorage.removeItem(key);
+  }
+} catch {
+  // Storage may be unavailable in the current browser context.
+}
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [

@@ -1,6 +1,6 @@
 # HTTP API
 
-The external prefix is `/fabricworld/`; Nginx strips the prefix. The paths below are internal Go paths, and `{id}` and `{key}` are path parameters. ServerPortal's centralized device authentication protects the public API and media; unauthorized requests return 401. Local loopback calls remain available. JSON uses camelCase. Except for the Ledger integration's `transactionId`, writes require an `Idempotency-Key` containing 32 random lowercase hexadecimal characters. Fabric and finished-work updates, deletions, and restorations submit the current `revision`; material removal uses the catalog `version`.
+The external prefix is `/fabric/`; Nginx strips the prefix. The paths below are internal Go paths, and `{id}` and `{key}` are path parameters. ServerPortal's centralized device authentication protects the public API and media; unauthorized requests return 401. Local loopback calls remain available. JSON uses camelCase. Except for the Ledger integration's `transactionId`, writes require an `Idempotency-Key` containing 32 random lowercase hexadecimal characters. Fabric and finished-work updates, deletions, and restorations submit the current `revision`; material removal uses the catalog `version`.
 
 | Method and path | Description |
 | --- | --- |
@@ -67,7 +67,7 @@ A material catalog entry's `count` is the total number of fabrics using that nam
 
 Ledger integration input is `{transactionId,name,purchaseDate,price}`. `transactionId` is a canonical lowercase UUID; date and total price are required. This endpoint uses the source ID instead of `Idempotency-Key`. The same ID forever identifies the first fabric created: later calls only return the existing record and do not update fields. Source records are retained indefinitely. A deleted/cleaned fabric returns 409/404 and is not recreated. The existing origin checks and write rate limits apply; no new identity authentication is introduced.
 
-Names are at most 500 characters to remain compatible with Ledger titles. An empty name from the integration uses the exact fallback `未命名布料`. The date maps verbatim, and the amount is a decimal value in yuan. Status is unused, with one default piece whose width and length are unknown and whose count is 1; all other details and photos are empty. The client redirects to `/fabricworld/fabrics/:id/edit` for completion.
+Names are at most 500 characters to remain compatible with Ledger titles. An empty name from the integration uses the exact fallback `未命名布料`. The date maps verbatim, and the amount is a decimal value in yuan. Status is unused, with one default piece whose width and length are unknown and whose count is 1; all other details and photos are empty. The client redirects to `/fabric/fabrics/:id/edit` for completion.
 
 A remnant request needs only `{revision, action: "remnant", status: "using" | "used", pieces}` and returns the complete `Fabric`. `used` requires empty `pieces`; other valid states remain compatible with old clients and are normalized to `using`. The action applies only to an existing fabric and cannot create a record. Even if old form fields such as `name` or `photoIds` are included, it does not change details or photo ownership. A stale version still returns 409.
 

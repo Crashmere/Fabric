@@ -11,7 +11,7 @@ const route = useRoute(), router = useRouter(), editing = Boolean(route.params.i
 const w = ref(newWork()), loading = ref(true), initialized = ref(false), saving = ref(false), saved = ref(false);
 const error = ref(""), field = ref(""), recovered = ref(false), pending = ref(0), tags = ref("");
 const uncertain = ref(false), conflict = ref(false), expired = ref(false), latest = ref<Work>();
-const draftKey = "fabricworld:work-draft:" + (route.params.id || "new");
+const draftKey = "fabric:work-draft:" + (route.params.id || "new");
 let initial = "", operationKey = key(), lastBody = "", operationAt = 0;
 const fabricQuery = ref(""), fabrics = ref<FabricList>(), searching = ref(false), fabricError = ref("");
 let searchSequence = 0;

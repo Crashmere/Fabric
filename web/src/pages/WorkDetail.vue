@@ -12,7 +12,7 @@ const w = ref<Work>(), error = ref(""), loading = ref(true), busy = ref(false), 
 const lightbox = ref(false), confirmDelete = ref(false), showHistory = ref(false), history = ref<WorkChange[]>([]);
 type Operation = { key: string; action: "delete" | "restore"; revision: number; at: number };
 const pending = ref<Operation>();
-const operationStorage = "fabricworld:work-action:" + route.params.id;
+const operationStorage = "fabric:work-action:" + route.params.id;
 async function rotated(result: RotationResult) {
   if (result.work) w.value = result.work;
   if (showHistory.value) {

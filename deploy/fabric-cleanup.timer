@@ -1,5 +1,5 @@
 [Unit]
-Description=Daily FabricWorld business cleanup at 03:30 Asia/Shanghai on NAS
+Description=Daily Fabric business cleanup at 03:30 Asia/Shanghai on NAS
 
 [Timer]
 OnCalendar=*-*-* 03:30:00 Asia/Shanghai

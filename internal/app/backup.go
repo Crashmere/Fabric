@@ -123,7 +123,7 @@ func (s *Store) Backup(ctx context.Context, out string) error {
 	if e = os.Mkdir(filepath.Join(out, "media"), 0700); e != nil {
 		return e
 	}
-	dbPath := filepath.Join(out, "fabricworld.db")
+	dbPath := filepath.Join(out, "fabric.db")
 	if _, e = s.DB.ExecContext(ctx, "VACUUM INTO ?", dbPath); e != nil {
 		return e
 	}
@@ -158,7 +158,7 @@ func (s *Store) Backup(ctx context.Context, out string) error {
 		return e
 	}
 	manifest := BackupManifest{Version: 1, CreatedAt: now(), Files: map[string]string{}}
-	manifest.Files["fabricworld.db"], e = digest(dbPath)
+	manifest.Files["fabric.db"], e = digest(dbPath)
 	if e != nil {
 		return e
 	}
@@ -198,11 +198,15 @@ func VerifyBackup(dir string) (BackupManifest, error) {
 	if e = json.Unmarshal(b, &m); e != nil {
 		return m, e
 	}
-	if m.Version != 1 || m.Files["fabricworld.db"] == "" {
+	dbName := "fabric.db"
+	if m.Files[dbName] == "" {
+		dbName = "fabricworld.db"
+	}
+	if m.Version != 1 || m.Files[dbName] == "" {
 		return m, fmt.Errorf("invalid backup manifest")
 	}
 	for rel, want := range m.Files {
-		if rel != "fabricworld.db" {
+		if rel != dbName {
 			base := strings.TrimPrefix(rel, "media/")
 			ext := filepath.Ext(base)
 			if !strings.HasPrefix(rel, "media/") || !idPattern.MatchString(strings.TrimSuffix(base, ext)) || (ext != ".jpg" && ext != ".webp") {
@@ -228,7 +232,11 @@ func Restore(ctx context.Context, src, dst string) error {
 		return e
 	}
 	for rel := range m.Files {
-		if e = copyFile(filepath.Join(src, rel), filepath.Join(dst, rel)); e != nil {
+		target := rel
+		if rel == "fabricworld.db" {
+			target = "fabric.db"
+		}
+		if e = copyFile(filepath.Join(src, rel), filepath.Join(dst, target)); e != nil {
 			return e
 		}
 	}

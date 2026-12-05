@@ -1,24 +1,24 @@
 {
-  "id": "fabricworld",
-  "name": "FabricWorld",
+  "id": "fabric",
+  "name": "Fabric",
   "description": "布料、成品与创作记录。",
-  "icon": "/portal/static/icons/fabricworld.png",
-  "url": "/fabricworld/",
-  "repo": "https://github.com/Crashmere/FabricWorld",
-  "root": "/opt/fabricworld",
+  "icon": "/fabric/apple-touch-icon.png",
+  "url": "/fabric/",
+  "repo": "https://github.com/Crashmere/Fabric",
+  "root": "/opt/fabric",
   "port": 18082,
-  "user": "fabricworld",
+  "user": "fabric",
   "units": [
-    "fabricworld.service",
-    "fabricworld-cleanup.service",
-    "fabricworld-cleanup.timer"
+    "fabric.service",
+    "fabric-cleanup.service",
+    "fabric-cleanup.timer"
   ],
-  "database": "/opt/fabricworld/data/fabricworld.db",
+  "database": "/opt/fabric/data/fabric.db",
   "resources": [
     {
       "id": "data",
       "name": "业务数据",
-      "path": "/opt/fabricworld/data",
+      "path": "/opt/fabric/data",
       "purpose": "数据库、图片与历史迁移材料；临时文件不属于恢复数据。",
       "kind": "data",
       "browse": true,
@@ -27,7 +27,7 @@
     {
       "id": "releases",
       "name": "部署版本",
-      "path": "/opt/fabricworld/releases",
+      "path": "/opt/fabric/releases",
       "purpose": "程序版本和发布结果用于回退与排查；nas 不做定时轮转，失败批次保留恢复记录，清理前由 agent 确认具体范围。",
       "kind": "releases",
       "browse": true,
@@ -36,7 +36,7 @@
     {
       "id": "config",
       "name": "运行配置",
-      "path": "/opt/fabricworld/config",
+      "path": "/opt/fabric/config",
       "purpose": "环境配置、systemd、Nginx 与资源声明；不直接展示秘密。",
       "kind": "config",
       "browse": false,
@@ -45,7 +45,7 @@
     {
       "id": "bin",
       "name": "服务程序",
-      "path": "/opt/fabricworld/bin",
+      "path": "/opt/fabric/bin",
       "purpose": "当前应用程序及固定维护/发布脚本。",
       "kind": "binaries",
       "browse": false,
@@ -54,7 +54,7 @@
     {
       "id": "docs",
       "name": "维护文档",
-      "path": "/opt/fabricworld/docs",
+      "path": "/opt/fabric/docs",
       "purpose": "架构、API、运维与恢复说明。",
       "kind": "documents",
       "browse": true,

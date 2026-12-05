@@ -9,7 +9,7 @@ import PieceFields from "../components/PieceFields.vue";
 const route = useRoute(),
   router = useRouter();
 const id = String(route.params.id);
-const draftKey = "fabricworld:remnant:" + id;
+const draftKey = "fabric:remnant:" + id;
 const fabric = ref<Fabric>();
 const pieces = ref<Piece[]>([]);
 const used = ref(false),

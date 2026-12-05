@@ -4,8 +4,8 @@ import (
 	"context"
 	"flag"
 	"fmt"
-	"github.com/Crashmere/FabricWorld/internal/app"
-	"github.com/Crashmere/FabricWorld/web"
+	"github.com/Crashmere/Fabric/internal/app"
+	"github.com/Crashmere/Fabric/web"
 	"io/fs"
 	"log"
 	"net/http"
@@ -23,7 +23,7 @@ func main() {
 }
 func run() error {
 	if len(os.Args) < 2 {
-		return fmt.Errorf("usage: fabricworld serve|init|migrate|check|backup|restore|cleanup|daily")
+		return fmt.Errorf("usage: fabric serve|init|migrate|check|backup|restore|cleanup|daily")
 	}
 	cmd := os.Args[1]
 	flags := flag.NewFlagSet(cmd, flag.ContinueOnError)
@@ -31,7 +31,7 @@ func run() error {
 	listen := flags.String("listen", "127.0.0.1:18082", "HTTP address")
 	out := flags.String("out", "", "backup directory or restore destination")
 	source := flags.String("source", "", "backup to restore")
-	prefix := flags.Bool("with-prefix", false, "serve /fabricworld/ directly (local testing)")
+	prefix := flags.Bool("with-prefix", false, "serve /fabric/ directly (local testing)")
 	if e := flags.Parse(os.Args[2:]); e != nil {
 		return e
 	}
@@ -85,7 +85,7 @@ func run() error {
 	handler := s.Handler(assets)
 	if *prefix {
 		mux := http.NewServeMux()
-		mux.Handle("/fabricworld/", http.StripPrefix("/fabricworld", handler))
+		mux.Handle("/fabric/", http.StripPrefix("/fabric", handler))
 		handler = mux
 	}
 	server := &http.Server{Addr: *listen, Handler: handler, ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 120 * time.Second, WriteTimeout: 120 * time.Second, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 16 << 10}
@@ -97,7 +97,7 @@ func run() error {
 		defer cancel()
 		server.Shutdown(c)
 	}()
-	log.Printf("FabricWorld listening on %s", *listen)
+	log.Printf("Fabric listening on %s", *listen)
 	e = server.ListenAndServe()
 	if e == http.ErrServerClosed {
 		return nil

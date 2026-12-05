@@ -53,7 +53,7 @@ func (s *Store) importLedger(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	if current.DeletedAt != nil {
-		return fail(409, "deleted", "同步过的布料已在回收站，请到 FabricWorld 核对或恢复")
+		return fail(409, "deleted", "同步过的布料已在回收站，请到 Fabric 核对或恢复")
 	}
 	jsonResponse(w, 200, current)
 	return nil

@@ -1,4 +1,4 @@
-# FabricWorld Technical Plan
+# Fabric Technical Plan
 
 Status: reviewed design baseline; core implementation and first installation are complete. Date: 2026-09-19. The sections below describe the tradeoffs made during planning. For current implementation and verification, defer to [ARCHITECTURE.md](ARCHITECTURE.md), [OPERATIONS.md](OPERATIONS.md), and [VERIFICATION.md](VERIFICATION.md).
 
@@ -8,7 +8,7 @@ See [WORKS.md](WORKS.md) for the later finished-work record module: a completed-
 
 ## 1. Recommended Plan and Review Items
 
-Build FabricWorld as a photo-first fabric collection tool: opening it immediately shows existing fabrics; a photo can be saved at once, with material, dimensions, storage location, and purchase information completed later as needed. After using fabric, the user can update the remnant. While shopping, the user can quickly determine whether similar material is already at home.
+Build Fabric as a photo-first fabric collection tool: opening it immediately shows existing fabrics; a photo can be saved at once, with material, dimensions, storage location, and purchase information completed later as needed. After using fabric, the user can update the remnant. While shopping, the user can quickly determine whether similar material is already at home.
 
 Recommended stack: **Vue 3 + TypeScript + Go + SQLite + local image files**. Reuse ali's Nginx, systemd, and subpath deployment model, adding libvips plus a HEIC-decoding dependency. Embed the frontend build in the Go program; do not run a frontend build or Node application on the server.
 
@@ -16,10 +16,10 @@ Recommended stack: **Vue 3 + TypeScript + Go + SQLite + local image files**. Reu
 | --- | --- | --- |
 | Usage scope (confirmed) | One shared fabric library; the same URL and same data on every device | Centralized device authentication, with no personal data partitioning; authorized devices can view, upload, modify, and delete |
 | Initial-release priorities | Photo intake, materials and dimensions, search and filters, storage location, remnants, recycle bin, and export | Covers acquisition, finding, use, and recovery of accidentally deleted records |
-| Network entry point | Initially reuse HTTP at `/fabricworld/` and take photos through the system file picker | Verify photo compatibility on real devices; do not promise a complete PWA or in-page camera preview for the HTTP version |
+| Network entry point | Initially reuse HTTP at `/fabric/` and take photos through the system file picker | Verify photo compatibility on real devices; do not promise a complete PWA or in-page camera preview for the HTTP version |
 | Photo storage | Store metadata-cleaned standard photos with a maximum long edge of 2560 px plus thumbnails | Controls space and loading time; exports contain processed photos rather than original camera files |
 | Deployment | Independent service, database, data directory, and release identity; store images locally | Avoids object-storage costs and an additional database service for now |
-| GitHub | `Crashmere/FabricWorld`, visibility public (confirmed) | Create after review approval when implementation begins; source visibility can be adjusted separately |
+| GitHub | `Crashmere/Fabric`, visibility public (confirmed) | Create after review approval when implementation begins; source visibility can be adjusted separately |
 
 At this planning stage, the user explicitly requested no login or identity authentication and confirmed “a shared fabric library that anyone holding the URL can view and edit.” This plan therefore introduced no password, access token, or account and did not partition personal data. That item was confirmed and did not require another review.
 
@@ -27,11 +27,11 @@ At this planning stage, the user explicitly requested no login or identity authe
 
 Verified on 2026-09-19 through local checks, the trusted SSH alias `ali`, and GitHub read-only interfaces:
 
-- At the start of planning, the current directory was empty. Implementation later established the public `Crashmere/FabricWorld` repository.
+- At the start of planning, the current directory was empty. Implementation later established the public `Crashmere/Fabric` repository.
 - The server's `/opt/AGENTS.md` was read explicitly. The SHA-256 hashes of four shared remote operations references matched their local maintenance sources.
 - ali had 2 vCPUs and approximately 1.7 GiB of memory; about 1.25 GiB was available at inspection time, with no swap. Its 40 GiB root disk had approximately 33 GiB free. This resource headroom is not a capacity guarantee.
 - Nginx was configured only for HTTP port 80 and dispatched applications by path. Ledger used `127.0.0.1:18080`; FeeTable used `127.0.0.1:18081`. Both services and Nginx were active, and both proxied health endpoints succeeded.
-- Nothing was listening on `18082`, and `/opt/fabricworld` did not exist. These were only candidate values and had to be rechecked before deployment.
+- Nothing was listening on `18082`, and `/opt/fabric` did not exist. These were only candidate values and had to be rechecked before deployment.
 - The configured Ubuntu repositories offered candidate packages for `libvips-tools` and `libheif-plugin-libde265`, neither then installed; `libheif1` was installed. Package availability did not mean HEIC decoding had been verified.
 
 Shared server conventions are maintained by `agent-config/skills/server-operations`. This project owns only its own application configuration. Production addresses, keys, real photos, databases, and backups do not enter Git.
@@ -117,7 +117,7 @@ The camera entry uses `<input type="file" accept="image/*" capture="environment"
 
 ```mermaid
 flowchart LR
-    B[Phone / desktop browser] --> N[Nginx /fabricworld/]
+    B[Phone / desktop browser] --> N[Nginx /fabric/]
     N --> A[Go HTTP service 127.0.0.1:18082]
     A --> V[Embedded Vue static application]
     A --> D[(Independent SQLite database)]
@@ -144,8 +144,8 @@ During implementation, choose supported stable versions from official sources an
 ### 5.1 Code Organization
 
 ```text
-FabricWorld/
-  cmd/fabricworld/       entry points for serve, init, migrate, backup, check, restore, and others
+Fabric/
+  cmd/fabric/       entry points for serve, init, migrate, backup, check, restore, and others
   internal/httpapi/      request parsing, origin checks, and error mapping
   internal/fabric/       fabrics, dimensions, filters, versions, and SQL
   internal/media/        uploads, decoding, thumbnails, and file lifecycle
@@ -210,13 +210,13 @@ Lists request only thumbnails; load main images on demand when opening details. 
 ### 7.3 Resource Controls
 
 - Apply upload rate limits, concurrency limits, decoded-pixel limits, subprocess timeouts, and systemd resource constraints. Origin rate limits prevent mistakes and abuse; they do not identify a person.
-- Image subprocesses and the application share FabricWorld's resource allocation. Begin load testing with a proposed 640 MiB memory limit and approximately one CPU; do not limit only the Go heap while excluding the decoder. Exceeding a limit may fail a task or restart the service, requiring idempotency and temporary-file reclamation for recovery. Determine final values from 48 MP HEIC/JPEG and concurrent-browsing measurements.
+- Image subprocesses and the application share Fabric's resource allocation. Begin load testing with a proposed 640 MiB memory limit and approximately one CPU; do not limit only the Go heap while excluding the decoder. Exceeding a limit may fail a task or restart the service, requiring idempotency and temporary-file reclamation for recovery. Determine final values from 48 MP HEIC/JPEG and concurrent-browsing measurements.
 - Recommend an initial effective media quota of 5 GiB. Monitor actual disk usage including temporary files, recycle-bin data, and retained backups. Reject new uploads when the root disk has less than 5 GiB free, while preserving browsing and management of existing data. Do not count only database-bound images.
 - For 1,000 records with four processed photos each, a rough estimate of 0.5–1.5 MiB per image produces approximately 2–6 GiB. Texture and content significantly affect size. The 5 GiB initial quota is adjustable and is not a guaranteed record count.
 
 ## 8. API and Access Boundaries
 
-The external prefix is consistently `/fabricworld/`. Nginx strips it, and Go uses internal `/api/...` and `/media/...` paths. Vite assets, Vue Router, and the API client share one base configuration.
+The external prefix is consistently `/fabric/`. Nginx strips it, and Go uses internal `/api/...` and `/media/...` paths. Vite assets, Vue Router, and the API client share one base configuration.
 
 | Example endpoint | Purpose |
 | --- | --- |
@@ -249,20 +249,20 @@ The current five applications use HTTPS with a trusted IP certificate. See [shar
 
 | Item | Recommended value |
 | --- | --- |
-| Repository | `Crashmere/FabricWorld`, to be created during implementation |
-| External path | `/fabricworld/`; `/fabricworld` redirects while preserving query parameters |
+| Repository | `Crashmere/Fabric`, to be created during implementation |
+| External path | `/fabric/`; `/fabric` redirects while preserving query parameters |
 | Internal listener | `127.0.0.1:18082`; no new public application port |
-| Directories | `/opt/fabricworld/{bin,config,data,backups,docs,releases}` |
-| Data | `data/fabricworld.db`, `data/media/`, and `data/tmp/` |
-| Identities | Runtime `fabricworld`; release `fabricworld-deploy` |
-| Services | `fabricworld.service` and backup service/timer; maintenance cleanup has a separate explicit entry point |
-| Nginx | This project maintains a location configuration linked from `/etc/nginx/app-locations/fabricworld.conf` |
+| Directories | `/opt/fabric/{bin,config,data,backups,docs,releases}` |
+| Data | `data/fabric.db`, `data/media/`, and `data/tmp/` |
+| Identities | Runtime `fabric`; release `fabric-deploy` |
+| Services | `fabric.service` and backup service/timer; maintenance cleanup has a separate explicit entry point |
+| Nginx | This project maintains a location configuration linked from `/etc/nginx/app-locations/fabric.conf` |
 
 The application user can write only its own data and approved directories. Root manages the program and configuration. Restrict permissions on data and backup directories. The application serves images itself rather than exposing the entire data directory through Nginx.
 
 First deployment installs official image dependencies, creates directories and runtime identities, explicitly initializes an empty database, starts the application, and integrates it with Nginx. Later releases update only the program and required configuration without overwriting runtime data. Schema changes use explicit migration, a consistent pre-release backup, and version checks. Program rollback must not masquerade as database rollback.
 
-After launch acceptance, update the project maintenance entry point and architecture/API/operations/release documentation. Add FabricWorld to the shared application inventory, recording its port, identities, dependencies, backups, and health path, then synchronize server documentation and its source marker. Shared-skill maintenance uses `personal-skill-management`; this planning round did not write a candidate plan into server current state.
+After launch acceptance, update the project maintenance entry point and architecture/API/operations/release documentation. Add Fabric to the shared application inventory, recording its port, identities, dependencies, backups, and health path, then synchronize server documentation and its source marker. Shared-skill maintenance uses `personal-skill-management`; this planning round did not write a candidate plan into server current state.
 
 Impact on existing applications is limited to shared host resources and loading a new Nginx location. Before and after deployment, verify Ledger and FeeTable health endpoints, page deep links, static assets, and their API paths. Reload Nginx gracefully after `nginx -t` succeeds; do not restart the server or migrate an old project for the new application. Before installing image dependencies, inspect the package manager's planned changes. If it proposes effects such as additional service restarts, adjust the implementation approach first.
 
@@ -318,7 +318,7 @@ Implement consistent backup and isolated recovery, restricted local-machine rele
 | Images and boundaries | Corrupt files, disguised types, excessive pixels, HEIC, metadata, processing timeout, and low disk have explicit behavior; no partial record remains |
 | Deletion and recovery | Fabrics and photos enter their retention periods; restoration is complete; expiration cleanup does not delete a file still referenced by a record or backup |
 | Backup and export | Backup coexists with concurrent upload/deletion; isolated recovery restores consistent database and photos; CSV/ZIP contents cover the expected filtered set |
-| Subpath | Detail-page refresh works; assets, API, media, and redirects all work correctly under `/fabricworld/` |
+| Subpath | Detail-page refresh works; assets, API, media, and redirects all work correctly under `/fabric/` |
 | Existing projects | Ledger and FeeTable health and primary read-only paths work; internal ports still listen only on loopback |
 
 Performance targets use a fixed dataset, recorded cold/warm caches, and a recorded test network. With approximately 10,000 synthetic records, ordinary list/filter API p95 should be below 300 ms. Simulated Fast 4G initial-view LCP should be below 2.5 s. A single image should usually process within 8 s on the test set, excluding upload time, with recoverable timeout. These are acceptance targets that require measurement after image parameters and resource limits are fixed; they cannot be treated as results in advance.
