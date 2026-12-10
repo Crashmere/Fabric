@@ -1,11 +1,14 @@
 {
   "app": "fabric",
+  "port": 18082,
   "build": [
     "make",
     "linux"
   ],
   "binary": "bin/fabric-linux-amd64",
-  "portal": true,
-  "restricted": true,
-  "gzip": false
+  "pre_start": [
+    "migrate",
+    "--data",
+    "/opt/fabric/data"
+  ]
 }

@@ -4,8 +4,6 @@ After=network.target
 
 [Service]
 Type=simple
-User=fabric
-Group=fabric
 WorkingDirectory=/opt/fabric
 ExecStart=/opt/fabric/bin/fabric serve --data /opt/fabric/data
 Environment=VIPS_CONCURRENCY=1
@@ -13,12 +11,6 @@ Environment=MALLOC_ARENA_MAX=2
 Restart=on-failure
 RestartSec=3
 TimeoutStopSec=20
-UMask=0077
-NoNewPrivileges=true
-PrivateTmp=true
-ProtectHome=true
-ProtectSystem=strict
-ReadWritePaths=/opt/fabric/data
 MemoryMax=640M
 CPUQuota=100%
 TasksMax=64

@@ -7,7 +7,7 @@
   "repo": "https://github.com/Crashmere/Fabric",
   "root": "/opt/fabric",
   "port": 18082,
-  "user": "fabric",
+  "user": "root",
   "units": [
     "fabric.service",
     "fabric-cleanup.service",
@@ -49,15 +49,6 @@
       "purpose": "当前应用程序及固定维护/发布脚本。",
       "kind": "binaries",
       "browse": false,
-      "cleanup": false
-    },
-    {
-      "id": "docs",
-      "name": "维护文档",
-      "path": "/opt/fabric/docs",
-      "purpose": "架构、API、运维与恢复说明。",
-      "kind": "documents",
-      "browse": true,
       "cleanup": false
     }
   ],

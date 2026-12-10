@@ -6,14 +6,13 @@ build: web
 linux: web
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o bin/fabric-linux-amd64 ./cmd/fabric
 
-.PHONY: release deploy portal rollback releases
-release:
-	bash deploy/release.sh build
+DEPLOY := bash $(HOME)/agent-config/skills/server-operations/scripts/deploy.sh
+.PHONY: deploy rollback portal nginx
 deploy:
-	bash deploy/release.sh deploy
-portal:
-	bash deploy/release.sh portal
+	$(DEPLOY) deploy
 rollback:
-	bash deploy/release.sh rollback $(COMMIT)
-releases:
-	bash deploy/release.sh list
+	$(DEPLOY) rollback
+portal:
+	$(DEPLOY) portal
+nginx:
+	$(DEPLOY) nginx
